@@ -1,0 +1,203 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Тихий дом",
+  "today": "Сегодня",
+  "zones": "Зоны",
+  "settings": "Настройки",
+  "goodMorning": "Доброе утро",
+  "goodAfternoon": "Добрый день",
+  "goodEvening": "Добрый вечер",
+  "goodNight": "Доброй ночи",
+  "homeLead": "Один маленький шаг уже меняет день.",
+  "dayProgress": "Прогресс дня",
+  "stepsCount": "{count, plural, =0{Пока ни одного шага} =1{1 маленький шаг} few{{count} маленьких шага} many{{count} маленьких шагов} other{{count} маленьких шага}}",
+  "@stepsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "dayZero": "День ещё тихий. Один пункт или короткий таймер — уже достаточно.",
+  "dayOne": "Один шаг. Уже забота о доме.",
+  "dayFew": "Несколько тихих шагов. Можно остановиться.",
+  "dayMany": "День уже стал спокойнее.",
+  "dayFull": "Этого достаточно. Можно спокойно остановиться.",
+  "morningRoutine": "Утренняя рутина",
+  "eveningRoutine": "Вечерняя рутина",
+  "morningLead": "Короткий старт. Необязательно закрывать весь список.",
+  "eveningLead": "Мягко закрыть день. Столько, сколько есть сил.",
+  "zoneOfWeek": "Зона недели",
+  "openZone": "Открыть зону",
+  "minutesButton": "15 минут",
+  "timerFocus": "Короткий фокус. Можно остановиться раньше.",
+  "timer": "Таймер",
+  "minutesChip": "{count} мин",
+  "@minutesChip": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "start": "Начать",
+  "pause": "Пауза",
+  "resume": "Продолжить",
+  "anotherRound": "Ещё круг",
+  "stop": "Остановить",
+  "stopTitle": "Остановить таймер?",
+  "stopBody": "Можно сохранить уже сделанное или просто выйти — без долга на потом.",
+  "markDone": "Отметить выполненным",
+  "leaveQuietly": "Просто выйти",
+  "enoughTitle": "Этого достаточно",
+  "enoughBody": "Время вышло. Можно выдохнуть.",
+  "timerIdleHint": "Пять, десять или пятнадцать минут — выберите то, что по силам.",
+  "timerRunningHint": "Можно остановиться в любой момент.",
+  "timerPausedHint": "Пауза. Вернуться можно когда угодно.",
+  "timerBanner": "Таймер · {time}",
+  "@timerBanner": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "addStep": "Добавить",
+  "newStepHint": "Новый маленький шаг",
+  "delete": "Удалить",
+  "edit": "Изменить",
+  "editStepTitle": "Изменить шаг",
+  "save": "Сохранить",
+  "move": "Переместить",
+  "emptyTitle": "Здесь пока тихо",
+  "emptySteps": "Добавьте только то, что сейчас по силам. Список может остаться коротким.",
+  "activeNow": "Сейчас",
+  "makeActive": "Сделать зоной недели",
+  "theme": "Тема",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "themeSystem": "Как в системе",
+  "language": "Язык",
+  "russian": "Русский",
+  "english": "English",
+  "resetProgress": "Сбросить прогресс",
+  "resetTitle": "Начать с чистого листа",
+  "resetBody": "Отметки снимутся, списки останутся. Ничего не потеряется из шагов, которые вы придумали.",
+  "resetConfirm": "Сбросить отметки",
+  "cancel": "Отмена",
+  "progressCleared": "Лист обновлён",
+  "doneOf": "{done} из {total}",
+  "@doneOf": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "zoneStart": "Один пункт — уже достаточно.",
+  "zoneKeep": "Можно остановиться в любой момент.",
+  "zoneCalm": "Зона уже спокойнее. Этого достаточно.",
+  "stepSaved": "Шаг отмечен",
+  "zonesLead": "В фокусе одна комната. Остальные могут подождать.",
+  "addZone": "Добавить зону",
+  "zoneNameHint": "Название зоны",
+  "renameZone": "Переименовать зону",
+  "deleteZone": "Удалить зону",
+  "deleteZoneTitle": "Удалить эту зону?",
+  "deleteZoneBody": "«{name}» уйдёт вместе с задачами. Остальные комнаты останутся.",
+  "@deleteZoneBody": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "settingsLead": "Всё можно поменять. Ничего не нужно успевать.",
+  "activeZone": "Зона недели",
+  "autoZoneRotation": "Автосмена зоны раз в неделю",
+  "autoZoneNow": "Сейчас: {zone}",
+  "@autoZoneNow": {
+    "placeholders": {
+      "zone": {"type": "String"}
+    }
+  },
+  "nextZoneChange": "Следующая смена: понедельник",
+  "newZoneWeek": "Новая зона недели: {zone}",
+  "@newZoneWeek": {
+    "placeholders": {
+      "zone": {"type": "String"}
+    }
+  },
+  "appearance": "Оформление",
+  "reminders": "Напоминания",
+  "remindersLead": "Тихие сигналы в выбранные дни. Можно выключить или добавить свои.",
+  "morningReminder": "Утреннее напоминание",
+  "eveningReminder": "Вечернее напоминание",
+  "zoneReminder": "Напоминание о зоне недели",
+  "zoneReminderWhen": "По понедельникам",
+  "everyDay": "Каждый день",
+  "weekdays": "По будням",
+  "weekends": "По выходным",
+  "addReminder": "Добавить напоминание",
+  "reminderTitleHint": "О чём напомнить",
+  "reminderBodyHint": "Короткая фраза, можно оставить пустой",
+  "reminderDays": "Дни",
+  "reminderOn": "Включено",
+  "reminderLimit": "Двенадцати напоминаний достаточно.",
+  "deleteReminder": "Удалить напоминание",
+  "dayMon": "Пн",
+  "dayTue": "Вт",
+  "dayWed": "Ср",
+  "dayThu": "Чт",
+  "dayFri": "Пт",
+  "daySat": "Сб",
+  "daySun": "Вс",
+  "reminderPermission": "Без разрешения системы напоминание останется выключенным.",
+  "deskWidget": "Виджет",
+  "deskWidgetLead": "На рабочем столе: зона недели, шаги дня и кнопка «15 минут».",
+  "addDeskWidget": "Добавить виджет",
+  "deskWidgetHint": "Зажмите пустое место на рабочем столе и выберите виджет Home Flow.",
+  "data": "Данные",
+  "backupLead": "Файл со всем домом. Его можно сохранить и открыть на этом или другом устройстве.",
+  "exportHome": "Экспортировать дом",
+  "importHome": "Импортировать дом",
+  "importTitle": "Заменить текущий дом?",
+  "importBody": "Текущие данные будут заменены. Продолжить?",
+  "importConfirm": "Заменить",
+  "homeExported": "Дом экспортирован",
+  "homeImported": "Дом импортирован",
+  "backupRejected": "Этот файл не похож на дом. Ничего не изменилось.",
+  "backupShareFailed": "Не получилось передать файл. Дом на устройстве на месте.",
+  "weeklyZoneHint": "На этой неделе внимание здесь.",
+  "zoneMissing": "Эта зона не найдена.",
+  "onboardingSkip": "Пропустить",
+  "onboardingNext": "Дальше",
+  "onboardingStart": "Начать",
+  "onboardingZoneTitle": "Одна зона в фокусе",
+  "onboardingZoneBody": "На неделе в центре одна комната. Остальные могут подождать.",
+  "onboardingTimerTitle": "15 минут — и достаточно",
+  "onboardingTimerBody": "Короткий таймер для одного дела. Можно остановиться раньше.",
+  "onboardingCalmTitle": "Без вины и перфекционизма",
+  "onboardingCalmBody": "Незакрытый список — не долг. Один шаг уже забота о доме.",
+  "sync": "Синхронизация",
+  "syncLead": "Можно ничего не подключать. Дом и так живёт на этом устройстве.",
+  "syncOff": "Облако в этой сборке не подключено. Всё хранится на устройстве.",
+  "syncSignedOut": "Не подключено. Войти можно, когда будет удобно.",
+  "syncAnonymous": "Подключено анонимно. Google сохранит дом, если сменится телефон.",
+  "syncLinked": "Подключено как {name}",
+  "@syncLinked": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "syncLinkedGoogle": "Подключено через Google.",
+  "syncSignIn": "Войти",
+  "syncGoogle": "Через Google",
+  "syncLinkGoogle": "Привязать Google",
+  "syncSignOut": "Выйти",
+  "syncChooseTitle": "В облаке уже есть дом",
+  "syncChooseBody": "Можно оставить дом с этого устройства или взять тот, что в облаке.",
+  "syncKeepLocal": "Оставить этот",
+  "syncTakeCloud": "Взять из облака",
+  "syncPendingChoice": "В облаке другая версия. Выбрать можно и позже, дом на устройстве на месте.",
+  "syncOffline": "Сети нет. Дом остаётся на устройстве.",
+  "syncFailed": "Не получилось связаться с облаком. Дом на устройстве в порядке.",
+  "syncNotReady": "Синхронизация в этой сборке ещё не настроена.",
+  "moreItems": "{count, plural, =1{Ещё 1 пункт} few{Ещё {count} пункта} many{Ещё {count} пунктов} other{Ещё {count} пункта}}",
+  "@moreItems": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_widget_name">Home Flow</string>
+    <string name="desk_widget_description">Зона недели, шаги дня и 15 минут</string>
+</resources>

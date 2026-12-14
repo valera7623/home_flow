@@ -1,0 +1,44 @@
+name: home_flow
+description: Спокойный помощник для дома — маленькие шаги, зоны и ежедневные рутины.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Актуальная библиотека Material 3 во Flutter 3.50+.
+  material_ui: ^1.11.1
+  intl: ^0.20.2
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  audioplayers: ^6.8.1
+  vibration: ^3.3.0
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  home_widget: ^0.10.0
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
+  google_sign_in: ^7.2.0
+  connectivity_plus: ^7.3.2
+  share_plus: ^13.3.1
+  file_picker: ^13.6.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/sounds/chime.wav
