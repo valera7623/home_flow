@@ -707,6 +707,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dataPolicyOpenUrl => 'Открыть в браузере';
 
   @override
+  String get dataPolicyOpenFailed =>
+      'Ссылку открыть не удалось. Политика есть и на экране ниже.';
+
+  @override
+  String get dataPolicyLead => 'Полный текст откроется в браузере.';
+
+  @override
   String get dataPolicyWrite => 'Написать';
 
   @override

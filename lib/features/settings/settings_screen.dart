@@ -12,6 +12,7 @@ import '../../core/providers/home_flow.dart';
 import '../../core/models/home_reminder.dart';
 import '../../core/reminders/reminder_scheduler.dart';
 import '../../core/system/android_system.dart';
+import '../../core/system/open_url.dart';
 import 'home_backup_actions.dart';
 import 'local_backups_card.dart';
 import 'reminder_editor.dart';
@@ -251,13 +252,35 @@ class SettingsScreen extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.privacy_tip_outlined),
                       title: Text(l10n.dataPolicy),
-                      onTap: () => context.push('/data-policy'),
+                      subtitle: Text(l10n.dataPolicyLead),
+                      trailing: const Icon(Icons.open_in_browser_outlined),
+                      // Как ожидает модерация: публичная HTML-страница во внешнем браузере.
+                      onTap: () => _openDataPolicy(context),
+                      onLongPress: () => context.push('/data-policy'),
                     ),
                   ],
                 ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Короткое нажатие — браузер; долгое — локальный текст на экране.
+Future<void> _openDataPolicy(BuildContext context) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final opened = await openPrivacyPolicyInBrowser();
+  if (!opened && context.mounted) {
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.dataPolicyOpenFailed),
+        action: SnackBarAction(
+          label: l10n.dataPolicy,
+          onPressed: () => context.push('/data-policy'),
         ),
       ),
     );

@@ -242,6 +242,8 @@
   },
   "dataPolicyContact": "Contact",
   "dataPolicyOpenUrl": "Open in browser",
+  "dataPolicyOpenFailed": "Could not open the link. The policy is also on the screen below.",
+  "dataPolicyLead": "The full text opens in the browser.",
   "dataPolicyWrite": "Write",
   "dataPolicyMailSubject": "Quiet Home data",
   "dataPolicyWhoTitle": "Who processes the data",

@@ -1336,6 +1336,18 @@ abstract class AppLocalizations {
   /// **'Открыть в браузере'**
   String get dataPolicyOpenUrl;
 
+  /// No description provided for @dataPolicyOpenFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылку открыть не удалось. Политика есть и на экране ниже.'**
+  String get dataPolicyOpenFailed;
+
+  /// No description provided for @dataPolicyLead.
+  ///
+  /// In ru, this message translates to:
+  /// **'Полный текст откроется в браузере.'**
+  String get dataPolicyLead;
+
   /// No description provided for @dataPolicyWrite.
   ///
   /// In ru, this message translates to:

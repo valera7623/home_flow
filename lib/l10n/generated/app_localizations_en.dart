@@ -702,6 +702,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataPolicyOpenUrl => 'Open in browser';
 
   @override
+  String get dataPolicyOpenFailed =>
+      'Could not open the link. The policy is also on the screen below.';
+
+  @override
+  String get dataPolicyLead => 'The full text opens in the browser.';
+
+  @override
   String get dataPolicyWrite => 'Write';
 
   @override
