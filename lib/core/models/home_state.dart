@@ -1,3 +1,4 @@
+import '../storage/snapshot_schema.dart';
 import 'app_settings.dart';
 import 'routine.dart';
 import 'timer_session.dart';
@@ -12,6 +13,7 @@ class HomeState {
     required this.sessions,
     required this.settings,
     required this.routineDay,
+    this.schemaVersion = currentSchemaVersion,
   });
 
   factory HomeState.fromJson(Map<String, dynamic> json) {
@@ -31,6 +33,7 @@ class HomeState {
             )
           : AppSettings(),
       routineDay: json['routineDay'] as String? ?? '',
+      schemaVersion: readSchemaVersion(json),
     );
   }
 
@@ -42,6 +45,9 @@ class HomeState {
 
   /// Календарный день, к которому относятся отметки рутин. Формат yyyy-MM-dd.
   final String routineDay;
+
+  /// Версия JSON. Старые снимки без поля читаются как 1.
+  final int schemaVersion;
 
   Zone? get activeZone {
     for (final zone in zones) {
@@ -59,6 +65,7 @@ class HomeState {
     List<TimerSession>? sessions,
     AppSettings? settings,
     String? routineDay,
+    int? schemaVersion,
   }) {
     return HomeState(
       zones: zones ?? this.zones,
@@ -67,10 +74,12 @@ class HomeState {
       sessions: sessions ?? this.sessions,
       settings: settings ?? this.settings,
       routineDay: routineDay ?? this.routineDay,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
     );
   }
 
   Map<String, dynamic> toJson() => {
+    'schemaVersion': schemaVersion,
     'zones': zones.map((zone) => zone.toJson()).toList(),
     'morning': morning.toJson(),
     'evening': evening.toJson(),

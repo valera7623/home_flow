@@ -8,6 +8,7 @@ import 'core/desk/desk_widget.dart';
 import 'core/onboarding/onboarding_gate.dart';
 import 'core/providers/home_flow.dart';
 import 'core/reminders/reminder_binder.dart';
+import 'core/storage/recovery_notice.dart';
 import 'core/sync/sync_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -37,7 +38,9 @@ class HomeFlowApp extends ConsumerWidget {
       builder: (context, child) => SyncBinder(
         child: ReminderBinder(
           child: DeskWidgetBinder(
-            child: OnboardingGate(child: child ?? const SizedBox.shrink()),
+            child: RecoveryNotice(
+              child: OnboardingGate(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         ),
       ),

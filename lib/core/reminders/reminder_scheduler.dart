@@ -8,12 +8,21 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../models/home_reminder.dart';
 import 'reminder_plan.dart';
+import 'reminder_status.dart';
 
 /// Планировщик, которым пользуется приложение. В тестах подменяется.
 abstract class ReminderScheduler {
   Future<bool> requestPermission();
 
   Future<void> sync(ReminderPlan plan);
+
+  /// Подтягивает часовой пояс устройства. После смены зоны или ручного времени.
+  Future<void> refreshTimezone() async {}
+
+  /// Android 12+: экран разрешения точных будильников.
+  Future<bool> requestExactAlarms() async => false;
+
+  Future<ReminderStatus> status() async => ReminderStatus.unknown;
 }
 
 final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) {
@@ -34,9 +43,32 @@ class PluginReminderScheduler implements ReminderScheduler {
   Future<bool> requestPermission() => _engine.requestPermission();
 
   @override
+  Future<void> refreshTimezone() => _engine.refreshTimezone();
+
+  @override
+  Future<bool> requestExactAlarms() => _engine.requestExactAlarms();
+
+  @override
+  Future<ReminderStatus> status() => _engine.status();
+
+  @override
   Future<void> sync(ReminderPlan plan) async {
     if (!_engine.isReady) {
+      developer.log(
+        'Планировщик ещё не готов, синхронизация пропущена',
+        name: 'home_flow.reminders',
+      );
       return;
+    }
+    try {
+      await refreshTimezone();
+    } on Object catch (error, stack) {
+      developer.log(
+        'Часовой пояс перед синхронизацией не обновился',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
+      );
     }
     final slots = reminderSlots(plan);
     final keep = {for (final slot in slots) slot.id};
@@ -78,9 +110,13 @@ class PluginReminderScheduler implements ReminderScheduler {
           ? nextDaily(now, slot.hour, slot.minute)
           : nextOnWeekdays(now, slot.hour, slot.minute, {slot.weekday!});
       if (when == null) {
+        developer.log(
+          'Слот ${slot.id} без даты — пропуск',
+          name: 'home_flow.reminders',
+        );
         continue;
       }
-      await _safely('поставить ${slot.id}', () {
+      final ok = await _safely('поставить ${slot.id}', () {
         return _engine.schedule(
           id: slot.id,
           title: slot.title,
@@ -89,13 +125,20 @@ class PluginReminderScheduler implements ReminderScheduler {
           weekly: slot.weekly,
         );
       });
+      if (ok) {
+        developer.log(
+          'Поставлено ${slot.id} на $when (weekly=${slot.weekly})',
+          name: 'home_flow.reminders',
+        );
+      }
     }
   }
 }
 
-Future<void> _safely(String action, Future<void> Function() body) async {
+Future<bool> _safely(String action, Future<void> Function() body) async {
   try {
     await body();
+    return true;
   } catch (error, stack) {
     developer.log(
       'Не удалось $action',
@@ -103,6 +146,7 @@ Future<void> _safely(String action, Future<void> Function() body) async {
       error: error,
       stackTrace: stack,
     );
+    return false;
   }
 }
 
@@ -123,6 +167,12 @@ abstract class NotificationEngine {
     required tz.TZDateTime when,
     required bool weekly,
   });
+
+  Future<void> refreshTimezone() async {}
+
+  Future<bool> requestExactAlarms() async => false;
+
+  Future<ReminderStatus> status() async => ReminderStatus.unknown;
 }
 
 class FlutterNotificationEngine implements NotificationEngine {
@@ -140,17 +190,7 @@ class FlutterNotificationEngine implements NotificationEngine {
   @override
   Future<void> prepare() async {
     tz_data.initializeTimeZones();
-    try {
-      final info = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(info.identifier));
-    } catch (error, stack) {
-      developer.log(
-        'Часовой пояс устройства не найден, остаётся текущая зона библиотеки',
-        name: 'home_flow.reminders',
-        error: error,
-        stackTrace: stack,
-      );
-    }
+    await refreshTimezone();
     // Разрешения здесь не спрашиваем: диалог появится, только когда включат напоминание.
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -164,6 +204,12 @@ class FlutterNotificationEngine implements NotificationEngine {
     try {
       final initialized = await _plugin.initialize(settings: settings);
       _ready = initialized != false;
+      developer.log(
+        _ready
+            ? 'Локальные уведомления готовы'
+            : 'Локальные уведомления не инициализировались',
+        name: 'home_flow.reminders',
+      );
     } catch (error, stack) {
       _ready = false;
       developer.log(
@@ -176,32 +222,131 @@ class FlutterNotificationEngine implements NotificationEngine {
   }
 
   @override
+  Future<void> refreshTimezone() async {
+    try {
+      final info = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+      developer.log(
+        'Часовой пояс: ${info.identifier}',
+        name: 'home_flow.reminders',
+      );
+    } catch (error, stack) {
+      developer.log(
+        'Часовой пояс устройства не найден, остаётся текущая зона библиотеки',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
+      );
+    }
+  }
+
+  @override
   Future<bool> requestPermission() async {
     if (!_ready) {
       return false;
     }
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    if (android != null) {
-      final granted = await android.requestNotificationsPermission();
-      // null — Android 12 и ниже, отдельного разрешения на показ нет.
-      return granted != false;
-    }
-    final ios = _plugin
-        .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-        >();
-    if (ios != null) {
-      final granted = await ios.requestPermissions(
-        alert: true,
-        badge: false,
-        sound: true,
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (android != null) {
+        final already = await android.areNotificationsEnabled();
+        if (already == true) {
+          return true;
+        }
+        final granted = await android.requestNotificationsPermission();
+        // null — Android 12 и ниже, отдельного разрешения на показ нет.
+        return granted != false;
+      }
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      if (ios != null) {
+        final granted = await ios.requestPermissions(
+          alert: true,
+          badge: false,
+          sound: true,
+        );
+        return granted ?? false;
+      }
+      return true;
+    } on Object catch (error, stack) {
+      developer.log(
+        'Запрос разрешения на уведомления не удался',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
       );
-      return granted ?? false;
+      return false;
     }
-    return true;
+  }
+
+  @override
+  Future<bool> requestExactAlarms() async {
+    if (!_ready) {
+      return false;
+    }
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (android == null) {
+        return false;
+      }
+      final already = await android.canScheduleExactNotifications();
+      if (already == true) {
+        return true;
+      }
+      // Открывает системный экран точных будильников для этого приложения.
+      final granted = await android.requestExactAlarmsPermission();
+      return granted == true;
+    } on Object catch (error, stack) {
+      developer.log(
+        'Запрос точных будильников не удался',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
+      );
+      return false;
+    }
+  }
+
+  @override
+  Future<ReminderStatus> status() async {
+    if (!_ready) {
+      return ReminderStatus.unknown;
+    }
+    var notifications = false;
+    var exact = false;
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (android != null) {
+        notifications = await android.areNotificationsEnabled() != false;
+        exact = await android.canScheduleExactNotifications() == true;
+      } else {
+        notifications = true;
+        exact = true;
+      }
+    } on Object catch (error, stack) {
+      developer.log(
+        'Статус уведомлений не прочитан',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
+      );
+    }
+    return ReminderStatus(
+      ready: _ready,
+      notificationsAllowed: notifications,
+      exactAlarmsAllowed: exact,
+      timezoneId: tz.local.name,
+    );
   }
 
   @override
@@ -240,7 +385,7 @@ class FlutterNotificationEngine implements NotificationEngine {
       scheduledDate: when,
       notificationDetails: details,
       androidScheduleMode: mode,
-      // time — каждый день, dayOfWeekAndTime — тот же день недели, у зоны это понедельник.
+      // time — каждый день, dayOfWeekAndTime — тот же день недели.
       matchDateTimeComponents: weekly
           ? DateTimeComponents.dayOfWeekAndTime
           : DateTimeComponents.time,
@@ -255,11 +400,24 @@ class FlutterNotificationEngine implements NotificationEngine {
     if (android == null) {
       return AndroidScheduleMode.inexactAllowWhileIdle;
     }
-    final exact = await android.canScheduleExactNotifications();
-    // В системные настройки будильника не уводим. Нет точного права — ставим спокойное неточное.
-    if (exact == true) {
-      return AndroidScheduleMode.exactAllowWhileIdle;
+    try {
+      final exact = await android.canScheduleExactNotifications();
+      if (exact == true) {
+        return AndroidScheduleMode.exactAllowWhileIdle;
+      }
+      developer.log(
+        'Точные будильники недоступны — ставим неточное ожидание',
+        name: 'home_flow.reminders',
+      );
+    } on Object catch (error, stack) {
+      developer.log(
+        'Проверка точных будильников не удалась',
+        name: 'home_flow.reminders',
+        error: error,
+        stackTrace: stack,
+      );
     }
+    // Без точного права приложение не падает: сигнал может прийти с задержкой.
     return AndroidScheduleMode.inexactAllowWhileIdle;
   }
 }

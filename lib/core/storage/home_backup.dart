@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import '../logic/day_flow.dart';
 import '../models/home_state.dart';
+import 'snapshot_codec.dart';
+import 'snapshot_schema.dart';
 
-/// Версия файла бэкапа. Снимок внутри — тот же JSON, что пишет Hive.
+/// Версия оболочки файла бэкапа (не путать с [schemaVersion] снимка).
 ///
 /// Шифрования нет: файл может прочитать любой, у кого он оказался.
 /// Закрыть его паролем можно было бы отдельно, не меняя сам снимок.
@@ -16,17 +18,19 @@ String backupFileName(DateTime when) {
 
 /// Полный дом одним файлом: зоны, задачи, рутины, настройки, напоминания.
 String encodeHomeBackup(HomeState home, DateTime exportedAt) {
+  final snapshot = home.toJson();
+  snapshot['schemaVersion'] = currentSchemaVersion;
   return const JsonEncoder.withIndent('  ').convert({
     'version': homeBackupVersion,
+    'schemaVersion': currentSchemaVersion,
     'exportedAt': exportedAt.toUtc().toIso8601String(),
-    'home': home.toJson(),
+    'home': snapshot,
   });
 }
 
-/// Читает файл. null — повреждён или чужая версия, дом трогать нельзя.
+/// Читает файл. null — повреждён, чужая оболочка или снимок из будущего.
 ///
-/// Без поля `version` это прежний снимок Hive: отсутствующие куски
-/// добирает [HomeState.fromJson] значениями по умолчанию.
+/// Без поля `version` это прежний снимок Hive: миграция дополняет поля.
 HomeState? decodeHomeBackup(String raw) {
   final text = raw.trim();
   if (text.isEmpty) {
@@ -43,22 +47,19 @@ HomeState? decodeHomeBackup(String raw) {
   }
   final document = Map<String, dynamic>.from(decoded);
   final payload = _payload(document);
-  if (payload == null || payload['zones'] is! List) {
+  if (payload == null) {
     return null;
   }
-  try {
-    return HomeState.fromJson(payload);
-  } on Object {
-    return null;
-  }
+  return homeStateFromSnapshotMap(payload);
 }
 
 Map<String, dynamic>? _payload(Map<String, dynamic> document) {
   final version = document['version'];
   if (version == null) {
+    // Сырой снимок без оболочки экспорта.
     return document;
   }
-  if (!_supported(version)) {
+  if (!_supportedEnvelope(version)) {
     return null;
   }
   final home = document['home'];
@@ -68,7 +69,7 @@ Map<String, dynamic>? _payload(Map<String, dynamic> document) {
   return Map<String, dynamic>.from(home);
 }
 
-bool _supported(Object version) {
+bool _supportedEnvelope(Object version) {
   if (version is num) {
     return version == homeBackupVersion;
   }

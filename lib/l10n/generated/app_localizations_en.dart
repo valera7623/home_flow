@@ -364,6 +364,73 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without the system\'s permission, the reminder stays off.';
 
   @override
+  String get stability => 'Notifications and battery';
+
+  @override
+  String get stabilityLead =>
+      'On some phones reminders stay quieter if the system saves battery. You can adjust that gently.';
+
+  @override
+  String get allowExactAlarms => 'Allow exact notifications';
+
+  @override
+  String get exactAlarmsGranted => 'Exact notifications are allowed';
+
+  @override
+  String get exactAlarmsNotGranted =>
+      'Exact notifications are not available yet. Reminders can still be set, sometimes with a short delay.';
+
+  @override
+  String get openBatterySettings => 'Turn off battery optimization';
+
+  @override
+  String get batteryHint =>
+      'On Xiaomi, Samsung and Huawei, open battery settings for Home Flow and allow background work.';
+
+  @override
+  String get openAppSettings => 'App settings';
+
+  @override
+  String get systemSettingsFailed =>
+      'The system screen did not open. You can open the app settings by hand.';
+
+  @override
+  String get showDiagnostics => 'Notification and widget status';
+
+  @override
+  String get hideDiagnostics => 'Hide status';
+
+  @override
+  String get diagnosticsLoading => 'Checking…';
+
+  @override
+  String get diagnosticsReady => 'Scheduler';
+
+  @override
+  String get diagnosticsNotifications => 'Display permission';
+
+  @override
+  String get diagnosticsExact => 'Exact alarms';
+
+  @override
+  String get diagnosticsTimezone => 'Time zone';
+
+  @override
+  String get diagnosticsYes => 'yes';
+
+  @override
+  String get diagnosticsNo => 'no';
+
+  @override
+  String get diagnosticsUnknown => 'unknown';
+
+  @override
+  String get refreshTimezone => 'Refresh time zone';
+
+  @override
+  String get timezoneRefreshed => 'Time zone refreshed';
+
+  @override
   String get deskWidget => 'Home screen';
 
   @override
@@ -414,6 +481,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file could not be shared. The home on this device is unchanged.';
 
   @override
+  String get localBackups => 'Backups';
+
+  @override
+  String get localBackupsLead =>
+      'Quiet copies on this device. You can restore one if something goes wrong.';
+
+  @override
+  String get localBackupsEmpty =>
+      'No copies yet. They appear after changes, or when you tap the button below.';
+
+  @override
+  String get createLocalBackup => 'Create a backup now';
+
+  @override
+  String get localBackupCreated => 'Backup saved';
+
+  @override
+  String get localBackupCreateFailed =>
+      'The backup could not be saved. The home is unchanged.';
+
+  @override
+  String localBackupSlot(int index) {
+    return 'Backup $index';
+  }
+
+  @override
+  String get localBackupUnknownTime => 'Time unknown';
+
+  @override
+  String get restoreLocalBackup => 'Restore';
+
+  @override
+  String get restoreLocalTitle => 'Restore this backup?';
+
+  @override
+  String get restoreLocalBody =>
+      'The current home will be saved as a new copy first, then replaced.';
+
+  @override
+  String get restoreLocalConfirm => 'Restore';
+
+  @override
+  String get localBackupRestored => 'Home restored from the backup';
+
+  @override
+  String get localBackupRestoreFailed =>
+      'That backup could not be read. Nothing changed.';
+
+  @override
+  String get recoveredFromBackup =>
+      'The main snapshot was damaged. The home was restored from a backup.';
+
+  @override
+  String get recoveredWithSeed =>
+      'The snapshot could not be read. A quiet demo home is open. You can restore yours from a file.';
+
+  @override
   String get weeklyZoneHint => 'This week, attention rests here.';
 
   @override
@@ -426,28 +550,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingNext => 'Next';
 
   @override
+  String get onboardingBack => 'Back';
+
+  @override
   String get onboardingStart => 'Begin';
 
   @override
-  String get onboardingZoneTitle => 'One zone in focus';
+  String get onboardingWelcomeTitle => 'Quiet Home';
 
   @override
-  String get onboardingZoneBody =>
-      'This week, one room is in the center. The others can wait.';
+  String get onboardingWelcomeBody =>
+      'One zone a week. Fifteen minutes is enough.';
 
   @override
-  String get onboardingTimerTitle => '15 minutes is enough';
+  String get onboardingZonesTitle => 'Your zones';
 
   @override
-  String get onboardingTimerBody =>
-      'A short timer for one thing. You can stop earlier.';
+  String get onboardingZonesBody =>
+      'Keep the demo rooms or shape the home to fit you. At least one zone always stays.';
 
   @override
-  String get onboardingCalmTitle => 'No guilt, no perfection';
+  String get onboardingZonesActiveHint =>
+      'Which room will be the first weekly zone?';
 
   @override
-  String get onboardingCalmBody =>
-      'An open list is not a debt. One step is already care for the home.';
+  String get onboardingRoutinesTitle => 'Routines';
+
+  @override
+  String get onboardingRoutinesBody =>
+      'Short morning and evening lists. Keep them, turn one off, or continue.';
+
+  @override
+  String get onboardingRoutineKeep => 'Keep';
+
+  @override
+  String get onboardingRoutineOff => 'Not for now';
+
+  @override
+  String get onboardingRemindersTitle => 'Reminders';
+
+  @override
+  String get onboardingRemindersBody =>
+      'A gentle morning or evening nudge. You can skip — turn them on later in Settings.';
+
+  @override
+  String get onboardingReminderTime => 'Time';
+
+  @override
+  String get onboardingDoneTitle => 'Your home is ready';
+
+  @override
+  String get onboardingDoneBody =>
+      'Today you can take one small step — or simply look around.';
+
+  @override
+  String get onboardingGoToday => 'Go to Today';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
 
   @override
   String get sync => 'Sync';
@@ -524,4 +686,66 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dataPolicy => 'Data policy';
+
+  @override
+  String dataPolicyUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get dataPolicyContact => 'Contact';
+
+  @override
+  String get dataPolicyOpenUrl => 'Open in browser';
+
+  @override
+  String get dataPolicyWrite => 'Write';
+
+  @override
+  String get dataPolicyMailSubject => 'Quiet Home data';
+
+  @override
+  String get dataPolicyWhoTitle => 'Who processes the data';
+
+  @override
+  String get dataPolicyWhoBody =>
+      'The home lives on the phone. There is no developer server that receives your lists by itself — unless you turn on optional sync. Package com.homeflow.home_flow. For questions write to valera7623@gmail.com.';
+
+  @override
+  String get dataPolicyWhatTitle => 'What data is processed';
+
+  @override
+  String get dataPolicyWhatBody =>
+      'The phone stores zones, tasks, routines, timer sessions, theme, language, reminders, day progress and local backups. The widget reads a short snapshot on this device. Reminders are local. Cloud (Firebase) starts only if you turn it on and the build supports it. There are no ads and no advertising ID.';
+
+  @override
+  String get dataPolicyPermissionsTitle => 'Why permissions are needed';
+
+  @override
+  String get dataPolicyPermissionsBody =>
+      'Notifications are for local reminders after you agree. After a reboot, schedules are restored. Exact alarms are used only if the system allows them. Internet opens this policy in a browser and, if sync is on, talks to Firebase.';
+
+  @override
+  String get dataPolicyShareTitle => 'Sharing with others';
+
+  @override
+  String get dataPolicyShareBody =>
+      'There are no ad networks. Data leaves the phone only if you export a file, share it, turn on cloud sync, or if the system backup runs. Android auto-backup for this app is off.';
+
+  @override
+  String get dataPolicyRetentionTitle => 'Retention and deletion';
+
+  @override
+  String get dataPolicyRetentionBody =>
+      'You can edit and reset lists in the app. Uninstalling removes the app data from the device.';
+
+  @override
+  String get dataPolicyLimitTitle => 'Limit';
+
+  @override
+  String get dataPolicyLimitBody =>
+      'Quiet Home is a calm helper for small steps. It is not a debt list and does not require finishing every item in a day.';
 }

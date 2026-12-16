@@ -138,6 +138,21 @@ class HomeFlow extends Notifier<HomeState> {
     _persist();
   }
 
+  /// Полная подмена пунктов рутины. Нужна онбордингу: «пока без утра/вечера»
+  /// очищает список, а включение обратно возвращает сохранённые пункты.
+  void setRoutineItems(RoutineType type, List<RoutineItem> items) {
+    final next = _reindex(
+      items,
+      (item, order) => item.copyWith(order: order),
+    );
+    final routine = _routine(type);
+    if (_sameRoutineItems(routine.items, next)) {
+      return;
+    }
+    state = _putRoutine(type, routine.copyWith(items: next));
+    _persist();
+  }
+
   void toggleTask(String zoneId, String taskId) {
     final now = DateTime.now();
     state = state.copyWith(
@@ -623,17 +638,47 @@ class HomeFlow extends Notifier<HomeState> {
       (_) => store.save(
         snapshot,
         revisionMillis: keepCloudStamp ? revisionMillis : null,
+        rotateBackup: true,
       ),
     );
   }
 
   /// Полностью заменяет дом файлом бэкапа и переписывает Hive.
   ///
-  /// Вчерашние отметки рутины не возвращаются долгом: день сверяется так же,
-  /// как при обычном открытии. Файл не шифруется — это возможное улучшение.
+  /// Сначала кладём текущий дом в локальную копию. Смена дня — как при открытии.
   void importBackup(HomeState incoming) {
-    state = rolloverIfNeeded(incoming, DateTime.now());
-    _persist();
+    final store = ref.read(homeStoreProvider);
+    final next = rolloverIfNeeded(incoming, DateTime.now());
+    state = next;
+    _writes = _writes.then((_) async {
+      await store.createBackup();
+      await store.save(next, rotateBackup: false);
+    });
+  }
+
+  /// Ручная копия текущего дома в слот 1.
+  Future<bool> createLocalBackup() async {
+    late bool ok;
+    await (_writes = _writes.then((_) async {
+      ok = await ref.read(homeStoreProvider).createBackup();
+    }));
+    return ok;
+  }
+
+  /// Подменяет дом локальной копией [index] (1 — самая свежая).
+  Future<bool> restoreFromBackup(int index) async {
+    final store = ref.read(homeStoreProvider);
+    final backup = store.peekBackup(index);
+    if (backup == null) {
+      return false;
+    }
+    final next = rolloverIfNeeded(backup, DateTime.now());
+    state = next;
+    await (_writes = _writes.then((_) async {
+      await store.createBackup();
+      await store.save(next, rotateBackup: false);
+    }));
+    return true;
   }
 
   /// Очередь записи. Синхронизация читает метку времени после неё, а не раньше.
@@ -647,6 +692,18 @@ class HomeFlow extends Notifier<HomeState> {
 }
 
 bool _sameOrder(List<String> left, List<String> right) {
+  if (left.length != right.length) {
+    return false;
+  }
+  for (var i = 0; i < left.length; i++) {
+    if (left[i] != right[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool _sameRoutineItems(List<RoutineItem> left, List<RoutineItem> right) {
   if (left.length != right.length) {
     return false;
   }

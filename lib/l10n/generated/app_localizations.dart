@@ -748,6 +748,132 @@ abstract class AppLocalizations {
   /// **'Без разрешения системы напоминание останется выключенным.'**
   String get reminderPermission;
 
+  /// No description provided for @stability.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления и батарея'**
+  String get stability;
+
+  /// No description provided for @stabilityLead.
+  ///
+  /// In ru, this message translates to:
+  /// **'На некоторых телефонах напоминания тише, если система экономит батарею. Это можно поправить спокойно.'**
+  String get stabilityLead;
+
+  /// No description provided for @allowExactAlarms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешить точные уведомления'**
+  String get allowExactAlarms;
+
+  /// No description provided for @exactAlarmsGranted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Точные уведомления разрешены'**
+  String get exactAlarmsGranted;
+
+  /// No description provided for @exactAlarmsNotGranted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Точные уведомления пока недоступны. Напоминания всё равно можно поставить, иногда с небольшой задержкой.'**
+  String get exactAlarmsNotGranted;
+
+  /// No description provided for @openBatterySettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отключить оптимизацию батареи'**
+  String get openBatterySettings;
+
+  /// No description provided for @batteryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'На Xiaomi, Samsung и Huawei откройте настройки батареи для Home Flow и разрешите работу в фоне.'**
+  String get batteryHint;
+
+  /// No description provided for @openAppSettings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки приложения'**
+  String get openAppSettings;
+
+  /// No description provided for @systemSettingsFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Системный экран не открылся. Можно заглянуть в настройки приложения вручную.'**
+  String get systemSettingsFailed;
+
+  /// No description provided for @showDiagnostics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Состояние уведомлений и виджета'**
+  String get showDiagnostics;
+
+  /// No description provided for @hideDiagnostics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть состояние'**
+  String get hideDiagnostics;
+
+  /// No description provided for @diagnosticsLoading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Смотрим…'**
+  String get diagnosticsLoading;
+
+  /// No description provided for @diagnosticsReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Планировщик'**
+  String get diagnosticsReady;
+
+  /// No description provided for @diagnosticsNotifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешение на показ'**
+  String get diagnosticsNotifications;
+
+  /// No description provided for @diagnosticsExact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Точные будильники'**
+  String get diagnosticsExact;
+
+  /// No description provided for @diagnosticsTimezone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Часовой пояс'**
+  String get diagnosticsTimezone;
+
+  /// No description provided for @diagnosticsYes.
+  ///
+  /// In ru, this message translates to:
+  /// **'да'**
+  String get diagnosticsYes;
+
+  /// No description provided for @diagnosticsNo.
+  ///
+  /// In ru, this message translates to:
+  /// **'нет'**
+  String get diagnosticsNo;
+
+  /// No description provided for @diagnosticsUnknown.
+  ///
+  /// In ru, this message translates to:
+  /// **'неизвестно'**
+  String get diagnosticsUnknown;
+
+  /// No description provided for @refreshTimezone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить часовой пояс'**
+  String get refreshTimezone;
+
+  /// No description provided for @timezoneRefreshed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Часовой пояс обновлён'**
+  String get timezoneRefreshed;
+
   /// No description provided for @deskWidget.
   ///
   /// In ru, this message translates to:
@@ -838,6 +964,102 @@ abstract class AppLocalizations {
   /// **'Не получилось передать файл. Дом на устройстве на месте.'**
   String get backupShareFailed;
 
+  /// No description provided for @localBackups.
+  ///
+  /// In ru, this message translates to:
+  /// **'Резервные копии'**
+  String get localBackups;
+
+  /// No description provided for @localBackupsLead.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тихие копии на этом устройстве. Их можно вернуть, если что-то пойдёт не так.'**
+  String get localBackupsLead;
+
+  /// No description provided for @localBackupsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет копий. Они появятся после изменений или по кнопке ниже.'**
+  String get localBackupsEmpty;
+
+  /// No description provided for @createLocalBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать бэкап сейчас'**
+  String get createLocalBackup;
+
+  /// No description provided for @localBackupCreated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия сохранена'**
+  String get localBackupCreated;
+
+  /// No description provided for @localBackupCreateFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не получилось сохранить копию. Дом на месте.'**
+  String get localBackupCreateFailed;
+
+  /// No description provided for @localBackupSlot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия {index}'**
+  String localBackupSlot(int index);
+
+  /// No description provided for @localBackupUnknownTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время не записано'**
+  String get localBackupUnknownTime;
+
+  /// No description provided for @restoreLocalBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restoreLocalBackup;
+
+  /// No description provided for @restoreLocalTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернуть эту копию?'**
+  String get restoreLocalTitle;
+
+  /// No description provided for @restoreLocalBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущий дом сначала сохранится в новую копию, затем будет заменён.'**
+  String get restoreLocalBody;
+
+  /// No description provided for @restoreLocalConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get restoreLocalConfirm;
+
+  /// No description provided for @localBackupRestored.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дом восстановлен из копии'**
+  String get localBackupRestored;
+
+  /// No description provided for @localBackupRestoreFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эту копию прочитать не удалось. Дом не меняли.'**
+  String get localBackupRestoreFailed;
+
+  /// No description provided for @recoveredFromBackup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Основной снимок был повреждён. Дом подняли из резервной копии.'**
+  String get recoveredFromBackup;
+
+  /// No description provided for @recoveredWithSeed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Снимок прочитать не удалось. Открыт тихий демо-дом. Свой дом можно вернуть из файла.'**
+  String get recoveredWithSeed;
+
   /// No description provided for @weeklyZoneHint.
   ///
   /// In ru, this message translates to:
@@ -862,47 +1084,113 @@ abstract class AppLocalizations {
   /// **'Дальше'**
   String get onboardingNext;
 
+  /// No description provided for @onboardingBack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Назад'**
+  String get onboardingBack;
+
   /// No description provided for @onboardingStart.
   ///
   /// In ru, this message translates to:
   /// **'Начать'**
   String get onboardingStart;
 
-  /// No description provided for @onboardingZoneTitle.
+  /// No description provided for @onboardingWelcomeTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Одна зона в фокусе'**
-  String get onboardingZoneTitle;
+  /// **'Тихий дом'**
+  String get onboardingWelcomeTitle;
 
-  /// No description provided for @onboardingZoneBody.
+  /// No description provided for @onboardingWelcomeBody.
   ///
   /// In ru, this message translates to:
-  /// **'На неделе в центре одна комната. Остальные могут подождать.'**
-  String get onboardingZoneBody;
+  /// **'Одна зона в неделю. 15 минут — и достаточно.'**
+  String get onboardingWelcomeBody;
 
-  /// No description provided for @onboardingTimerTitle.
+  /// No description provided for @onboardingZonesTitle.
   ///
   /// In ru, this message translates to:
-  /// **'15 минут — и достаточно'**
-  String get onboardingTimerTitle;
+  /// **'Ваши зоны'**
+  String get onboardingZonesTitle;
 
-  /// No description provided for @onboardingTimerBody.
+  /// No description provided for @onboardingZonesBody.
   ///
   /// In ru, this message translates to:
-  /// **'Короткий таймер для одного дела. Можно остановиться раньше.'**
-  String get onboardingTimerBody;
+  /// **'Можно оставить демо-комнаты или настроить дом под себя. Одна зона всегда останется.'**
+  String get onboardingZonesBody;
 
-  /// No description provided for @onboardingCalmTitle.
+  /// No description provided for @onboardingZonesActiveHint.
   ///
   /// In ru, this message translates to:
-  /// **'Без вины и перфекционизма'**
-  String get onboardingCalmTitle;
+  /// **'Какая комната будет первой зоной недели?'**
+  String get onboardingZonesActiveHint;
 
-  /// No description provided for @onboardingCalmBody.
+  /// No description provided for @onboardingRoutinesTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Незакрытый список — не долг. Один шаг уже забота о доме.'**
-  String get onboardingCalmBody;
+  /// **'Рутины'**
+  String get onboardingRoutinesTitle;
+
+  /// No description provided for @onboardingRoutinesBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Короткие списки на утро и вечер. Можно оставить, отключить одну или пройти дальше.'**
+  String get onboardingRoutinesBody;
+
+  /// No description provided for @onboardingRoutineKeep.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оставить'**
+  String get onboardingRoutineKeep;
+
+  /// No description provided for @onboardingRoutineOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока без неё'**
+  String get onboardingRoutineOff;
+
+  /// No description provided for @onboardingRemindersTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания'**
+  String get onboardingRemindersTitle;
+
+  /// No description provided for @onboardingRemindersBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мягкий сигнал утром или вечером. Можно пропустить — всегда включите позже в настройках.'**
+  String get onboardingRemindersBody;
+
+  /// No description provided for @onboardingReminderTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время'**
+  String get onboardingReminderTime;
+
+  /// No description provided for @onboardingDoneTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дом готов'**
+  String get onboardingDoneTitle;
+
+  /// No description provided for @onboardingDoneBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня уже можно сделать один маленький шаг — или просто посмотреть.'**
+  String get onboardingDoneBody;
+
+  /// No description provided for @onboardingGoToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перейти к сегодня'**
+  String get onboardingGoToday;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг {current} из {total}'**
+  String onboardingStepOf(int current, int total);
 
   /// No description provided for @sync.
   ///
@@ -1023,6 +1311,114 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'{count, plural, =1{Ещё 1 пункт} few{Ещё {count} пункта} many{Ещё {count} пунктов} other{Ещё {count} пункта}}'**
   String moreItems(int count);
+
+  /// No description provided for @dataPolicy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Политика данных'**
+  String get dataPolicy;
+
+  /// No description provided for @dataPolicyUpdated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Актуально на {date}'**
+  String dataPolicyUpdated(String date);
+
+  /// No description provided for @dataPolicyContact.
+  ///
+  /// In ru, this message translates to:
+  /// **'Контакт'**
+  String get dataPolicyContact;
+
+  /// No description provided for @dataPolicyOpenUrl.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть в браузере'**
+  String get dataPolicyOpenUrl;
+
+  /// No description provided for @dataPolicyWrite.
+  ///
+  /// In ru, this message translates to:
+  /// **'Написать'**
+  String get dataPolicyWrite;
+
+  /// No description provided for @dataPolicyMailSubject.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные «Тихий дом»'**
+  String get dataPolicyMailSubject;
+
+  /// No description provided for @dataPolicyWhoTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Кто обрабатывает данные'**
+  String get dataPolicyWhoTitle;
+
+  /// No description provided for @dataPolicyWhoBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дом ведётся на телефоне. Отдельного сервера разработчика, куда приложение само отправляет списки, нет — пока вы сами не включите необязательную синхронизацию. Пакет com.homeflow.home_flow. По вопросам напишите на valera7623@gmail.com.'**
+  String get dataPolicyWhoBody;
+
+  /// No description provided for @dataPolicyWhatTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Какие данные обрабатываются'**
+  String get dataPolicyWhatTitle;
+
+  /// No description provided for @dataPolicyWhatBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'На телефоне хранятся зоны, задачи, рутины, сессии таймера, тема, язык, напоминания, прогресс дня и локальные копии. Виджет читает короткий снимок на этом устройстве. Напоминания локальные. Облако (Firebase) включается только вами и только если оно подключено в сборке. Рекламы и рекламного идентификатора нет.'**
+  String get dataPolicyWhatBody;
+
+  /// No description provided for @dataPolicyPermissionsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Зачем нужны разрешения'**
+  String get dataPolicyPermissionsTitle;
+
+  /// No description provided for @dataPolicyPermissionsBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления — для локальных напоминаний после вашего согласия. После перезагрузки расписание восстанавливается. Точный будильник — если система разрешила. Интернет — чтобы открыть политику в браузере и, при включённой синхронизации, связаться с Firebase.'**
+  String get dataPolicyPermissionsBody;
+
+  /// No description provided for @dataPolicyShareTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Передача третьим лицам'**
+  String get dataPolicyShareTitle;
+
+  /// No description provided for @dataPolicyShareBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекламных сервисов нет. Данные уходят с телефона только если вы сами экспортируете файл, отправите его через «Поделиться», включите облако или если сработает резервная копия системы. Системное резервное копирование Android для приложения выключено.'**
+  String get dataPolicyShareBody;
+
+  /// No description provided for @dataPolicyRetentionTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок хранения и удаление'**
+  String get dataPolicyRetentionTitle;
+
+  /// No description provided for @dataPolicyRetentionBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Списки и отметки можно менять и сбрасывать в приложении. Удаление приложения стирает его данные с устройства.'**
+  String get dataPolicyRetentionBody;
+
+  /// No description provided for @dataPolicyLimitTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ограничение'**
+  String get dataPolicyLimitTitle;
+
+  /// No description provided for @dataPolicyLimitBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'«Тихий дом» — спокойный помощник для маленьких шагов. Это не список долгов и не требование закрывать все пункты за день.'**
+  String get dataPolicyLimitBody;
 }
 
 class _AppLocalizationsDelegate

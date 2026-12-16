@@ -4,8 +4,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../models/home_state.dart';
 import '../providers/home_flow.dart';
+import '../storage/snapshot_codec.dart';
 import 'cloud_envelope.dart';
 import 'firebase_cloud_sync.dart';
 import 'firebase_options.dart';
@@ -148,11 +148,12 @@ class SyncController extends Notifier<SyncSession> {
       readSnapshot: () => ref.read(homeFlowProvider).toJson(),
       waitForWrites: () => ref.read(homeFlowProvider.notifier).writesSettled,
       applyCloud: (envelope) async {
+        final parsed = homeStateFromSnapshotMap(envelope.snapshot);
+        if (parsed == null) {
+          throw const SyncException(SyncProblem.failed);
+        }
         final flow = ref.read(homeFlowProvider.notifier);
-        flow.replaceFromCloud(
-          HomeState.fromJson(envelope.snapshot),
-          revisionMillis: envelope.updatedAtMillis,
-        );
+        flow.replaceFromCloud(parsed, revisionMillis: envelope.updatedAtMillis);
         await flow.writesSettled;
       },
       stampLocal: (millis) async {
@@ -160,7 +161,11 @@ class SyncController extends Notifier<SyncSession> {
         await flow.writesSettled;
         await ref
             .read(homeStoreProvider)
-            .save(ref.read(homeFlowProvider), revisionMillis: millis);
+            .save(
+              ref.read(homeFlowProvider),
+              revisionMillis: millis,
+              rotateBackup: false,
+            );
       },
     );
     final client = ref.read(cloudSyncClientProvider);

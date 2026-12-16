@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/home/home_screen.dart';
 import '../../features/routines/routine_screen.dart';
+import '../../features/settings/data_policy_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/timer/timer_screen.dart';
 import '../../features/zones/zone_detail_screen.dart';
@@ -82,6 +83,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           return _calmPage(
             key: state.pageKey,
             child: TimerScreen(requestedMinutes: minutes),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/data-policy',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          return _calmPage(
+            key: state.pageKey,
+            child: const DataPolicyScreen(),
           );
         },
       ),

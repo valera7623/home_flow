@@ -26,25 +26,39 @@ class DeskWidgetPayload {
 }
 
 DeskWidgetPayload deskWidgetPayload(HomeState state, DateTime now) {
-  final english = state.settings.languageCode == 'en';
-  final steps = stepsToday(state, now);
-  final shown = steps <= 0
-      ? 0
-      : steps > deskDayCeiling
-      ? deskDayCeiling
-      : steps;
-  final zone = state.activeZone?.name.resolve(english ? 'en' : 'ru') ?? '';
-  return DeskWidgetPayload(
-    zoneName: zone.isEmpty ? (english ? 'Home' : 'Дом') : zone,
-    caption: english ? 'Zone of the week' : 'Зона недели',
-    stepsLabel: english
-        ? '$shown of $deskDayCeiling'
-        : '$shown из $deskDayCeiling',
-    stepsZero: english ? '0 of $deskDayCeiling' : '0 из $deskDayCeiling',
-    progress: (dayFill(steps) * 100).round(),
-    dayKey: dayKey(now),
-    timerLabel: english ? '15 min' : '15 минут',
-  );
+  try {
+    final english = state.settings.languageCode == 'en';
+    final steps = stepsToday(state, now);
+    final shown = steps <= 0
+        ? 0
+        : steps > deskDayCeiling
+        ? deskDayCeiling
+        : steps;
+    final zone = state.activeZone?.name.resolve(english ? 'en' : 'ru') ?? '';
+    return DeskWidgetPayload(
+      zoneName: zone.isEmpty ? (english ? 'Home' : 'Дом') : zone,
+      caption: english ? 'Zone of the week' : 'Зона недели',
+      stepsLabel: english
+          ? '$shown of $deskDayCeiling'
+          : '$shown из $deskDayCeiling',
+      stepsZero: english ? '0 of $deskDayCeiling' : '0 из $deskDayCeiling',
+      progress: (dayFill(steps) * 100).round().clamp(0, 100),
+      dayKey: dayKey(now),
+      timerLabel: english ? '15 min' : '15 минут',
+    );
+  } on Object {
+    // Во время миграции или битого снимка виджет не должен падать.
+    final english = state.settings.languageCode == 'en';
+    return DeskWidgetPayload(
+      zoneName: english ? 'Home' : 'Дом',
+      caption: english ? 'Zone of the week' : 'Зона недели',
+      stepsLabel: english ? '0 of $deskDayCeiling' : '0 из $deskDayCeiling',
+      stepsZero: english ? '0 of $deskDayCeiling' : '0 из $deskDayCeiling',
+      progress: 0,
+      dayKey: dayKey(now),
+      timerLabel: english ? '15 min' : '15 минут',
+    );
+  }
 }
 
 /// Куда вести нажатие. Чужие ссылки игнорируем.
@@ -57,4 +71,12 @@ String? deskWidgetLocation(Uri? uri) {
     'home' => '/',
     _ => null,
   };
+}
+
+/// Виджет на другом календарном дне показывает нулевой прогресс.
+bool deskWidgetSameDay(String? storedDayKey, DateTime now) {
+  if (storedDayKey == null || storedDayKey.trim().isEmpty) {
+    return false;
+  }
+  return storedDayKey == dayKey(now);
 }

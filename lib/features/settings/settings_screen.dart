@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:home_flow/l10n/generated/app_localizations.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,8 +11,11 @@ import '../../core/models/zone.dart';
 import '../../core/providers/home_flow.dart';
 import '../../core/models/home_reminder.dart';
 import '../../core/reminders/reminder_scheduler.dart';
+import '../../core/system/android_system.dart';
 import 'home_backup_actions.dart';
+import 'local_backups_card.dart';
 import 'reminder_editor.dart';
+import 'stability_card.dart';
 import '../../core/widgets/calm_card.dart';
 import '../zones/zones_provider.dart';
 import 'sync_card.dart';
@@ -179,6 +183,7 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              const StabilityCard(),
               SectionLabel(l10n.deskWidget),
               CalmCard(
                 child: Column(
@@ -204,6 +209,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SyncCard(),
+              const LocalBackupsCard(),
               SectionLabel(l10n.data),
               CalmCard(
                 child: Column(
@@ -240,6 +246,13 @@ class SettingsScreen extends ConsumerWidget {
                       onPressed: () => _confirmReset(context, ref),
                       child: Text(l10n.resetProgress),
                     ),
+                    const SizedBox(height: 20),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: Text(l10n.dataPolicy),
+                      onTap: () => context.push('/data-policy'),
+                    ),
                   ],
                 ),
               ),
@@ -258,7 +271,7 @@ String _clock(BuildContext context, int hour, int minute) {
   );
 }
 
-/// Включение спрашивает разрешение. Смена времени — нет.
+/// Включение спрашивает разрешение. Без него переключатель не включаем.
 Future<void> _toggleReminder(
   BuildContext context,
   WidgetRef ref,
@@ -266,19 +279,28 @@ Future<void> _toggleReminder(
   ValueChanged<bool> save,
 ) async {
   if (enabled) {
-    final allowed = await ref
-        .read(reminderSchedulerProvider)
-        .requestPermission();
+    final scheduler = ref.read(reminderSchedulerProvider);
+    final allowed = await scheduler.requestPermission();
     if (!allowed) {
       if (context.mounted) {
+        final l10n = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context).reminderPermission),
+            content: Text(l10n.reminderPermission),
+            action: SnackBarAction(
+              label: l10n.openAppSettings,
+              onPressed: () {
+                // На оболочках разрешение часто прячется в карточке приложения.
+                androidSystem.openAppSettings();
+              },
+            ),
           ),
         );
       }
       return;
     }
+    // Точные будильники не обязательны: без них сигнал может прийти чуть позже.
+    await scheduler.requestExactAlarms();
   }
   if (!context.mounted) {
     return;

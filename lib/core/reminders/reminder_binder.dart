@@ -22,7 +22,7 @@ final reminderPlanProvider = Provider<ReminderPlan>((ref) {
 });
 
 /// Следит за планом и просит планировщик поставить или снять уведомления.
-/// Сам ничего не рисует поверх экрана.
+/// После долгого сна, смены пояса или ручного времени — ставит заново.
 class ReminderBinder extends ConsumerStatefulWidget {
   const ReminderBinder({required this.child, super.key});
 
@@ -32,29 +32,62 @@ class ReminderBinder extends ConsumerStatefulWidget {
   ConsumerState<ReminderBinder> createState() => _ReminderBinderState();
 }
 
-class _ReminderBinderState extends ConsumerState<ReminderBinder> {
+class _ReminderBinderState extends ConsumerState<ReminderBinder>
+    with WidgetsBindingObserver {
   ReminderPlan? _applied;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // День мог смениться, пока приложение спало несколько суток.
+      ref.read(homeFlowProvider.notifier).syncDay();
+      unawaited(_resync(force: true));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     ref.listen<ReminderPlan>(
       reminderPlanProvider,
-      (previous, next) => _push(next),
+      (previous, next) => unawaited(_resync()),
     );
     final plan = ref.watch(reminderPlanProvider);
     // Первый кадр listen не получает: ставим план один раз после сборки.
     if (_applied != plan) {
-      final initial = plan;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _push(initial));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_resync());
+      });
     }
     return widget.child;
   }
 
-  void _push(ReminderPlan plan) {
-    if (!mounted || _applied == plan) {
+  Future<void> _resync({bool force = false}) async {
+    if (!mounted) {
+      return;
+    }
+    final plan = ref.read(reminderPlanProvider);
+    if (!force && _applied == plan) {
       return;
     }
     _applied = plan;
-    unawaited(ref.read(reminderSchedulerProvider).sync(plan));
+    final scheduler = ref.read(reminderSchedulerProvider);
+    try {
+      await scheduler.refreshTimezone();
+      await scheduler.sync(plan);
+    } on Object {
+      // Ошибка уже в логе планировщика. Дом на экране остаётся.
+    }
   }
 }

@@ -38,6 +38,12 @@ C:\flutter-3.50.0\bin\flutter.bat build appbundle --release
 
 Если код менялся в WSL, перед сборкой снова скопируйте проект в `AndroidStudioProjects\home_flow`. Файл `android\local.properties` на Windows не затирайте: в нём пути `C:\flutter-3.50.0` и Android SDK.
 
+## RuStore
+
+Тексты карточки, обоснования разрешений и чеклист модерации: [docs/rustore/CHECKLIST.md](docs/rustore/CHECKLIST.md) и [docs/rustore/STORE_LISTING.md](docs/rustore/STORE_LISTING.md).
+
+Политика конфиденциальности: [docs/index.html](docs/index.html) (GitHub Pages: `https://valera7623.github.io/home_flow/`). В приложении — Настройки → Политика данных.
+
 При первом запуске уже есть демо-дом: пять зон, базовые рутины и задачи. Язык по умолчанию — русский, в настройках можно переключить на английский.
 
 Облако выключено, пока в `lib/core/sync/firebase_options.dart` не подставлен свой проект Firebase и флаг `firebaseSyncConfigured` не стал `true`. Инструкция лежит в начале этого файла, правила Firestore — в `firebase/firestore.rules`. Без этого дом остаётся только на устройстве, и проект собирается как раньше.
@@ -65,7 +71,7 @@ lib/
     models/      снимок дома и настройки
     logic/       день, неделя, прогресс
     providers/   общее состояние
-    storage/     Hive и демо-данные
+    storage/     Hive, миграции, локальные копии, файл дома
     sync/        необязательное облако Firebase
     reminders/   локальные уведомления
     desk/        виджет рабочего стола Android

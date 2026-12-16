@@ -155,19 +155,17 @@ class _ReminderEditorState extends ConsumerState<_ReminderEditor> {
       return;
     }
     if (_enabled && existing?.enabled != true) {
-      final allowed = await ref
-          .read(reminderSchedulerProvider)
-          .requestPermission();
+      final scheduler = ref.read(reminderSchedulerProvider);
+      final allowed = await scheduler.requestPermission();
       if (!allowed) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context).reminderPermission),
-            ),
-          );
+          final l10n = AppLocalizations.of(context);
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.reminderPermission)));
         }
         return;
       }
+      await scheduler.requestExactAlarms();
     }
     if (!mounted) {
       return;

@@ -5,6 +5,7 @@ import 'package:home_flow/core/models/home_reminder.dart';
 import 'package:home_flow/core/providers/home_flow.dart';
 import 'package:home_flow/core/reminders/reminder_plan.dart';
 import 'package:home_flow/core/reminders/reminder_scheduler.dart';
+import 'package:home_flow/core/reminders/reminder_status.dart';
 import 'package:home_flow/core/storage/home_store.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -222,6 +223,15 @@ class _MemoryEngine implements NotificationEngine {
 
   @override
   Future<bool> requestPermission() async => true;
+
+  @override
+  Future<void> refreshTimezone() async {}
+
+  @override
+  Future<bool> requestExactAlarms() async => false;
+
+  @override
+  Future<ReminderStatus> status() async => ReminderStatus.unknown;
 
   @override
   Future<void> cancel(int id) async {

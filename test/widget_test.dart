@@ -58,14 +58,18 @@ void main() {
     await tester.tap(find.text('Настройки'));
     await tester.pumpAndSettle();
     expect(find.text('English'), findsOneWidget);
-    final settingsScroll = find.ancestor(
-      of: find.text('English'),
-      matching: find.byType(Scrollable),
+    await tester.scrollUntilVisible(
+      find.text('Добавить виджет'),
+      300,
+      scrollable: find.byType(Scrollable).first,
     );
-    await tester.drag(settingsScroll, const Offset(0, -500));
     await tester.pumpAndSettle();
     expect(find.text('Добавить виджет'), findsOneWidget);
-    await tester.drag(settingsScroll, const Offset(0, -500));
+    await tester.scrollUntilVisible(
+      find.text('Сбросить прогресс').first,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     expect(find.text('Сбросить прогресс'), findsWidgets);
   });

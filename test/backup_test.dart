@@ -22,12 +22,14 @@ void main() {
 
     final file = encodeHomeBackup(home, DateTime.utc(2026, 12, 14, 11));
     expect(file, contains('"version": 1'));
+    expect(file, contains('"schemaVersion": 1'));
     expect(file, contains('"exportedAt": "2026-12-14T11:00:00.000Z"'));
     expect(backupFileName(now), 'home_flow_backup_2026-12-14.json');
 
     final restored = decodeHomeBackup(file);
     expect(restored, isNotNull);
-    expect(restored!.toJson(), home.toJson());
+    expect(restored!.schemaVersion, 1);
+    expect(restored.toJson(), home.toJson());
     expect(restored.settings.languageCode, 'en');
     expect(restored.settings.morningReminder, isTrue);
     expect(restored.settings.morningHour, 7);

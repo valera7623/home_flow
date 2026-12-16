@@ -367,6 +367,73 @@ class AppLocalizationsRu extends AppLocalizations {
       'Без разрешения системы напоминание останется выключенным.';
 
   @override
+  String get stability => 'Уведомления и батарея';
+
+  @override
+  String get stabilityLead =>
+      'На некоторых телефонах напоминания тише, если система экономит батарею. Это можно поправить спокойно.';
+
+  @override
+  String get allowExactAlarms => 'Разрешить точные уведомления';
+
+  @override
+  String get exactAlarmsGranted => 'Точные уведомления разрешены';
+
+  @override
+  String get exactAlarmsNotGranted =>
+      'Точные уведомления пока недоступны. Напоминания всё равно можно поставить, иногда с небольшой задержкой.';
+
+  @override
+  String get openBatterySettings => 'Отключить оптимизацию батареи';
+
+  @override
+  String get batteryHint =>
+      'На Xiaomi, Samsung и Huawei откройте настройки батареи для Home Flow и разрешите работу в фоне.';
+
+  @override
+  String get openAppSettings => 'Настройки приложения';
+
+  @override
+  String get systemSettingsFailed =>
+      'Системный экран не открылся. Можно заглянуть в настройки приложения вручную.';
+
+  @override
+  String get showDiagnostics => 'Состояние уведомлений и виджета';
+
+  @override
+  String get hideDiagnostics => 'Скрыть состояние';
+
+  @override
+  String get diagnosticsLoading => 'Смотрим…';
+
+  @override
+  String get diagnosticsReady => 'Планировщик';
+
+  @override
+  String get diagnosticsNotifications => 'Разрешение на показ';
+
+  @override
+  String get diagnosticsExact => 'Точные будильники';
+
+  @override
+  String get diagnosticsTimezone => 'Часовой пояс';
+
+  @override
+  String get diagnosticsYes => 'да';
+
+  @override
+  String get diagnosticsNo => 'нет';
+
+  @override
+  String get diagnosticsUnknown => 'неизвестно';
+
+  @override
+  String get refreshTimezone => 'Обновить часовой пояс';
+
+  @override
+  String get timezoneRefreshed => 'Часовой пояс обновлён';
+
+  @override
   String get deskWidget => 'Виджет';
 
   @override
@@ -417,6 +484,63 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не получилось передать файл. Дом на устройстве на месте.';
 
   @override
+  String get localBackups => 'Резервные копии';
+
+  @override
+  String get localBackupsLead =>
+      'Тихие копии на этом устройстве. Их можно вернуть, если что-то пойдёт не так.';
+
+  @override
+  String get localBackupsEmpty =>
+      'Пока нет копий. Они появятся после изменений или по кнопке ниже.';
+
+  @override
+  String get createLocalBackup => 'Создать бэкап сейчас';
+
+  @override
+  String get localBackupCreated => 'Копия сохранена';
+
+  @override
+  String get localBackupCreateFailed =>
+      'Не получилось сохранить копию. Дом на месте.';
+
+  @override
+  String localBackupSlot(int index) {
+    return 'Копия $index';
+  }
+
+  @override
+  String get localBackupUnknownTime => 'Время не записано';
+
+  @override
+  String get restoreLocalBackup => 'Восстановить';
+
+  @override
+  String get restoreLocalTitle => 'Вернуть эту копию?';
+
+  @override
+  String get restoreLocalBody =>
+      'Текущий дом сначала сохранится в новую копию, затем будет заменён.';
+
+  @override
+  String get restoreLocalConfirm => 'Восстановить';
+
+  @override
+  String get localBackupRestored => 'Дом восстановлен из копии';
+
+  @override
+  String get localBackupRestoreFailed =>
+      'Эту копию прочитать не удалось. Дом не меняли.';
+
+  @override
+  String get recoveredFromBackup =>
+      'Основной снимок был повреждён. Дом подняли из резервной копии.';
+
+  @override
+  String get recoveredWithSeed =>
+      'Снимок прочитать не удалось. Открыт тихий демо-дом. Свой дом можно вернуть из файла.';
+
+  @override
   String get weeklyZoneHint => 'На этой неделе внимание здесь.';
 
   @override
@@ -429,28 +553,66 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingNext => 'Дальше';
 
   @override
+  String get onboardingBack => 'Назад';
+
+  @override
   String get onboardingStart => 'Начать';
 
   @override
-  String get onboardingZoneTitle => 'Одна зона в фокусе';
+  String get onboardingWelcomeTitle => 'Тихий дом';
 
   @override
-  String get onboardingZoneBody =>
-      'На неделе в центре одна комната. Остальные могут подождать.';
+  String get onboardingWelcomeBody =>
+      'Одна зона в неделю. 15 минут — и достаточно.';
 
   @override
-  String get onboardingTimerTitle => '15 минут — и достаточно';
+  String get onboardingZonesTitle => 'Ваши зоны';
 
   @override
-  String get onboardingTimerBody =>
-      'Короткий таймер для одного дела. Можно остановиться раньше.';
+  String get onboardingZonesBody =>
+      'Можно оставить демо-комнаты или настроить дом под себя. Одна зона всегда останется.';
 
   @override
-  String get onboardingCalmTitle => 'Без вины и перфекционизма';
+  String get onboardingZonesActiveHint =>
+      'Какая комната будет первой зоной недели?';
 
   @override
-  String get onboardingCalmBody =>
-      'Незакрытый список — не долг. Один шаг уже забота о доме.';
+  String get onboardingRoutinesTitle => 'Рутины';
+
+  @override
+  String get onboardingRoutinesBody =>
+      'Короткие списки на утро и вечер. Можно оставить, отключить одну или пройти дальше.';
+
+  @override
+  String get onboardingRoutineKeep => 'Оставить';
+
+  @override
+  String get onboardingRoutineOff => 'Пока без неё';
+
+  @override
+  String get onboardingRemindersTitle => 'Напоминания';
+
+  @override
+  String get onboardingRemindersBody =>
+      'Мягкий сигнал утром или вечером. Можно пропустить — всегда включите позже в настройках.';
+
+  @override
+  String get onboardingReminderTime => 'Время';
+
+  @override
+  String get onboardingDoneTitle => 'Дом готов';
+
+  @override
+  String get onboardingDoneBody =>
+      'Сегодня уже можно сделать один маленький шаг — или просто посмотреть.';
+
+  @override
+  String get onboardingGoToday => 'Перейти к сегодня';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Шаг $current из $total';
+  }
 
   @override
   String get sync => 'Синхронизация';
@@ -529,4 +691,66 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dataPolicy => 'Политика данных';
+
+  @override
+  String dataPolicyUpdated(String date) {
+    return 'Актуально на $date';
+  }
+
+  @override
+  String get dataPolicyContact => 'Контакт';
+
+  @override
+  String get dataPolicyOpenUrl => 'Открыть в браузере';
+
+  @override
+  String get dataPolicyWrite => 'Написать';
+
+  @override
+  String get dataPolicyMailSubject => 'Данные «Тихий дом»';
+
+  @override
+  String get dataPolicyWhoTitle => 'Кто обрабатывает данные';
+
+  @override
+  String get dataPolicyWhoBody =>
+      'Дом ведётся на телефоне. Отдельного сервера разработчика, куда приложение само отправляет списки, нет — пока вы сами не включите необязательную синхронизацию. Пакет com.homeflow.home_flow. По вопросам напишите на valera7623@gmail.com.';
+
+  @override
+  String get dataPolicyWhatTitle => 'Какие данные обрабатываются';
+
+  @override
+  String get dataPolicyWhatBody =>
+      'На телефоне хранятся зоны, задачи, рутины, сессии таймера, тема, язык, напоминания, прогресс дня и локальные копии. Виджет читает короткий снимок на этом устройстве. Напоминания локальные. Облако (Firebase) включается только вами и только если оно подключено в сборке. Рекламы и рекламного идентификатора нет.';
+
+  @override
+  String get dataPolicyPermissionsTitle => 'Зачем нужны разрешения';
+
+  @override
+  String get dataPolicyPermissionsBody =>
+      'Уведомления — для локальных напоминаний после вашего согласия. После перезагрузки расписание восстанавливается. Точный будильник — если система разрешила. Интернет — чтобы открыть политику в браузере и, при включённой синхронизации, связаться с Firebase.';
+
+  @override
+  String get dataPolicyShareTitle => 'Передача третьим лицам';
+
+  @override
+  String get dataPolicyShareBody =>
+      'Рекламных сервисов нет. Данные уходят с телефона только если вы сами экспортируете файл, отправите его через «Поделиться», включите облако или если сработает резервная копия системы. Системное резервное копирование Android для приложения выключено.';
+
+  @override
+  String get dataPolicyRetentionTitle => 'Срок хранения и удаление';
+
+  @override
+  String get dataPolicyRetentionBody =>
+      'Списки и отметки можно менять и сбрасывать в приложении. Удаление приложения стирает его данные с устройства.';
+
+  @override
+  String get dataPolicyLimitTitle => 'Ограничение';
+
+  @override
+  String get dataPolicyLimitBody =>
+      '«Тихий дом» — спокойный помощник для маленьких шагов. Это не список долгов и не требование закрывать все пункты за день.';
 }
